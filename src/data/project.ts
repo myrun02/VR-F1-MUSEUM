@@ -88,111 +88,134 @@ export const projectObjectives = [
   },
 ];
 
-export const vrControls = [
-  {
-    name: "Index Trigger",
-    icon: "/media/ui/icon-trigger.png",
-    badge: "INTERACT / REV",
-    action:
-      "Click menus, explode/collapse 3D car parts, hide/show the outer body shell, and rev the authentic engine inside the cockpit.",
-  },
-  {
-    name: "Left Thumbstick",
-    icon: "/media/ui/icon-left-stick.png",
-    badge: "WALK / MOVE",
-    action:
-      "Walk smoothly around the Sepang courtyard, Museum Lobby, 1:1 Era Exhibition Rooms, and Engineering Workshop.",
-  },
-  {
-    name: "Right Thumbstick",
-    icon: "/media/ui/icon-right-stick.png",
-    badge: "TURN / TELEPORT",
-    action:
-      "Rotate comfortably with Snap Turn (or Smooth Turn in settings) and teleport across rooms without motion sickness.",
-  },
-  {
-    name: "Side Grip",
-    icon: "/media/ui/icon-grip.png",
-    badge: "GRAB / STEER",
-    action:
-      "Grab spare F1 components from the workshop racks, snap them onto the chassis sockets, and grip the cockpit steering wheel.",
-  },
-  {
-    name: "B Button",
-    icon: null,
-    badge: "NPC / ENTER ERA",
-    action:
-      "Talk to the animated Museum Guide NPC for room instructions and press B near Lobby Holograms to enter any Era Room.",
-  },
-  {
-    name: "A + X Buttons",
-    icon: null,
-    badge: "RECENTER VIEW",
-    action:
-      "Instantly recenter your seated VR camera alignment inside the workshop cockpit for a natural driver-eye perspective.",
-  },
-];
-
-export interface DemoJourneyStep {
+export interface VRControlItem {
   step: string;
-  scene: string;
-  duration: string;
-  description: string;
-  highlight: string;
+  name: string;
+  icon: string | null;
+  badge: string;
+  hand: string;
+  action: string;
+  beginnerTip: string;
   videoSrc: string;
   poster: string;
 }
 
-export const demoJourney: DemoJourneyStep[] = [
+export const vrControls: VRControlItem[] = [
+  {
+    step: "01",
+    name: "Index Trigger",
+    icon: "/media/ui/icon-trigger.png",
+    badge: "INTERACT / REV",
+    hand: "Front Trigger · Left or Right Hand",
+    action:
+      "Click menus, explode/collapse 3D car parts, hide/show the outer body shell, and rev the authentic engine inside the cockpit.",
+    beginnerTip:
+      "Point the glowing laser ray at any button or 3D car component, then squeeze gently with your index finger.",
+    videoSrc: "/media/demos/control-01.mp4",
+    poster: "/media/ui/museum-popups-preview.png",
+  },
+  {
+    step: "02",
+    name: "Left Thumbstick",
+    icon: "/media/ui/icon-left-stick.png",
+    badge: "WALK / MOVE",
+    hand: "Top Joystick · Left Controller",
+    action:
+      "Walk smoothly around the Sepang courtyard, Museum Lobby, 1:1 Era Exhibition Rooms, and Engineering Workshop.",
+    beginnerTip:
+      "Push the left joystick gently forward to glide where you are looking — let go anytime to stop immediately.",
+    videoSrc: "/media/demos/control-02.mp4",
+    poster: "/media/gallery/circuit-sepang.jpg",
+  },
+  {
+    step: "03",
+    name: "Right Thumbstick",
+    icon: "/media/ui/icon-right-stick.png",
+    badge: "TURN / TELEPORT",
+    hand: "Top Joystick · Right Controller",
+    action:
+      "Rotate comfortably with Snap Turn (or Smooth Turn in settings) and teleport across rooms without motion sickness.",
+    beginnerTip:
+      "Flick left or right for crisp Snap Turns — specially tuned so first-time VR visitors never feel dizzy.",
+    videoSrc: "/media/demos/control-03.mp4",
+    poster: "/media/ui/aero-blueprint.png",
+  },
+  {
+    step: "04",
+    name: "Side Grip",
+    icon: "/media/ui/icon-grip.png",
+    badge: "GRAB / STEER",
+    hand: "Middle-Finger Side Button · Both Hands",
+    action:
+      "Grab spare F1 components from the workshop racks, snap them onto the chassis sockets, and grip the cockpit steering wheel.",
+    beginnerTip:
+      "Reach your virtual hand close to a highlighted car part or the F1 steering wheel and squeeze your middle finger to hold it.",
+    videoSrc: "/media/demos/control-04.mp4",
+    poster: "/media/ui/workshop-kiosk-preview.png",
+  },
+  {
+    step: "05",
+    name: "B Button",
+    icon: null,
+    badge: "NPC / ENTER ERA",
+    hand: "Upper Face Button · Right Controller",
+    action:
+      "Talk to the animated Museum Guide NPC for room instructions and press B near Lobby Holograms to enter any Era Room.",
+    beginnerTip:
+      "Step close to the Museum Guide NPC or a floating 1950 / 1990 / 2025 hologram until the prompt appears, then tap B.",
+    videoSrc: "/media/demos/control-05.mp4",
+    poster: "/media/ui/poster.jpg",
+  },
+  {
+    step: "06",
+    name: "A + X Buttons",
+    icon: null,
+    badge: "RECENTER VIEW",
+    hand: "Lower Face Buttons · Press Together",
+    action:
+      "Instantly recenter your seated VR camera alignment inside the workshop cockpit for a natural driver-eye perspective.",
+    beginnerTip:
+      "Once seated in the cockpit, look straight ahead and press A (right thumb) + X (left thumb) together to align your view.",
+    videoSrc: "/media/demos/control-06.mp4",
+    poster: "/media/cars/2025-mclaren-mcl39.jpg",
+  },
+];
+
+export const demoJourney = [
   {
     step: "01",
     scene: "Sepang Courtyard & VR Tutorial",
     duration: "1 min",
-    highlight: "Controls Tutorial · NPC Guide · Sliding Glass Doors",
     description:
       "Start outside the Sepang-inspired museum entrance. Try the quick 5-step interactive VR Controls Tutorial, greet the Museum Guide NPC (press B), and walk through the automatic sliding glass doors.",
-    videoSrc: "/media/demos/step-01.mp4",
-    poster: "/media/gallery/circuit-sepang.jpg",
   },
   {
     step: "02",
     scene: "Museum Lobby & Interactive Booths",
     duration: "2 min",
-    highlight: "F1 Gallery Tablet · Mini Wind Tunnel · DRS & Safety",
     description:
       "Explore the F1 Gallery tablet (Champions, Circuits & Car History) and toggle real-time 1990 vs. 2025 airflow streamlines + DRS inside the Mini Wind Tunnel & Safety Evolution Booth.",
-    videoSrc: "/media/demos/step-02.mp4",
-    poster: "/media/ui/aero-blueprint.png",
   },
   {
     step: "03",
     scene: "1:1 Era Rooms — Exploded View & Body Hide",
     duration: "3 min",
-    highlight: "1950 / 1990 / 2025 Holograms · Explode Parts · Hide Shell",
     description:
       "Approach the 1950, 1990, or 2025 floating holograms and press B to enter. Pull the Index Trigger to explode components outward, read eye-level Info Cards, and hide the outer shell to inspect internal V12/V10/V6 engines.",
-    videoSrc: "/media/demos/step-03.mp4",
-    poster: "/media/ui/museum-popups-preview.png",
   },
   {
     step: "04",
     scene: "Engineering Workshop & Cockpit Rev",
     duration: "3 min",
-    highlight: "Option A/B Part Assembly · 7-Metric Stats · Cockpit Rev",
     description:
       "Pick an era and livery, grab Option A or B parts with Side Grip, and snap them onto the chassis. Review your 7-metric Performance Summary, then sit inside the cockpit to steer and rev the engine!",
-    videoSrc: "/media/demos/step-04.mp4",
-    poster: "/media/ui/workshop-kiosk-preview.png",
   },
   {
     step: "05",
     scene: "Assessment Garage Challenge",
     duration: "2 min",
-    highlight: "3D Spatial Part Hunt · 4-Option MCQ · Engineering Rank",
     description:
       "Complete 5 randomized rounds: locate the prompted 3D car part on the hologram tables, answer the 4-option MCQ, and earn your F1 Engineering Rank — from Rookie Trackside Mechanic up to F1 Chief Aerodynamicist.",
-    videoSrc: "/media/demos/step-05.mp4",
-    poster: "/media/ui/telemetry-board.png",
   },
 ];
 
