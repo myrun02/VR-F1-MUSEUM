@@ -133,41 +133,66 @@ export const vrControls = [
   },
 ];
 
-export const demoJourney = [
+export interface DemoJourneyStep {
+  step: string;
+  scene: string;
+  duration: string;
+  description: string;
+  highlight: string;
+  videoSrc: string;
+  poster: string;
+}
+
+export const demoJourney: DemoJourneyStep[] = [
   {
     step: "01",
     scene: "Sepang Courtyard & VR Tutorial",
     duration: "1 min",
+    highlight: "Controls Tutorial · NPC Guide · Sliding Glass Doors",
     description:
       "Start outside the Sepang-inspired museum entrance. Try the quick 5-step interactive VR Controls Tutorial, greet the Museum Guide NPC (press B), and walk through the automatic sliding glass doors.",
+    videoSrc: "/media/demos/step-01.mp4",
+    poster: "/media/gallery/circuit-sepang.jpg",
   },
   {
     step: "02",
     scene: "Museum Lobby & Interactive Booths",
     duration: "2 min",
+    highlight: "F1 Gallery Tablet · Mini Wind Tunnel · DRS & Safety",
     description:
       "Explore the F1 Gallery tablet (Champions, Circuits & Car History) and toggle real-time 1990 vs. 2025 airflow streamlines + DRS inside the Mini Wind Tunnel & Safety Evolution Booth.",
+    videoSrc: "/media/demos/step-02.mp4",
+    poster: "/media/ui/aero-blueprint.png",
   },
   {
     step: "03",
     scene: "1:1 Era Rooms — Exploded View & Body Hide",
     duration: "3 min",
+    highlight: "1950 / 1990 / 2025 Holograms · Explode Parts · Hide Shell",
     description:
       "Approach the 1950, 1990, or 2025 floating holograms and press B to enter. Pull the Index Trigger to explode components outward, read eye-level Info Cards, and hide the outer shell to inspect internal V12/V10/V6 engines.",
+    videoSrc: "/media/demos/step-03.mp4",
+    poster: "/media/ui/museum-popups-preview.png",
   },
   {
     step: "04",
     scene: "Engineering Workshop & Cockpit Rev",
     duration: "3 min",
+    highlight: "Option A/B Part Assembly · 7-Metric Stats · Cockpit Rev",
     description:
       "Pick an era and livery, grab Option A or B parts with Side Grip, and snap them onto the chassis. Review your 7-metric Performance Summary, then sit inside the cockpit to steer and rev the engine!",
+    videoSrc: "/media/demos/step-04.mp4",
+    poster: "/media/ui/workshop-kiosk-preview.png",
   },
   {
     step: "05",
     scene: "Assessment Garage Challenge",
     duration: "2 min",
+    highlight: "3D Spatial Part Hunt · 4-Option MCQ · Engineering Rank",
     description:
       "Complete 5 randomized rounds: locate the prompted 3D car part on the hologram tables, answer the 4-option MCQ, and earn your F1 Engineering Rank — from Rookie Trackside Mechanic up to F1 Chief Aerodynamicist.",
+    videoSrc: "/media/demos/step-05.mp4",
+    poster: "/media/ui/telemetry-board.png",
   },
 ];
 
